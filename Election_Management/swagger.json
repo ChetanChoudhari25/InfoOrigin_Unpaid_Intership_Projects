@@ -1,0 +1,598 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Voting System API",
+        "version": "1.0.0",
+        "description": "API for managing Voters, Candidates, Elections, Votes, and Queries"
+    },
+     "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+    "paths": {
+        "/voter/list": {
+            "get": {
+                "summary": "Get all voters",
+                "description": "Retrieve all voters from the system",
+                "responses": {
+                    "200": {
+                        "description": "A list of voters",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Voter"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/voter/add": {
+            "post": {
+                "summary": "Add a new voter",
+                "description": "Create a new voter",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VoterInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Voter created successfully"
+                    },
+                    "400": {
+                        "description": "Invalid input"
+                    }
+                }
+            }
+        },
+        "/voter/update/{voter_id}": {
+            "put": {
+                "summary": "Update voter",
+                "description": "Update an existing voter by ID",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "voter_id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VoterInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Voter updated"
+                    },
+                    "404": {
+                        "description": "Voter not found"
+                    }
+                }
+            }
+        },
+        "/voter/delete/{voter_id}": {
+            "delete": {
+                "summary": "Delete voter",
+                "description": "Delete a voter by ID",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "voter_id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Voter deleted"
+                    },
+                    "404": {
+                        "description": "Voter not found"
+                    }
+                }
+            }
+        },
+        "/candidate/list": {
+            "get": {
+                "summary": "Get all candidates",
+                "responses": {
+                    "200": {
+                        "description": "A list of candidates",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Candidate"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/candidate/add": {
+            "post": {
+                "summary": "Add a candidate",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CandidateInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Candidate added"
+                    }
+                }
+            }
+        },
+        "/candidate/update/{candidate_id}": {
+            "put": {
+                "summary": "Update candidate",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "candidate_id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CandidateInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Candidate updated"
+                    }
+                }
+            }
+        },
+        "/candidate/delete/{candidate_id}": {
+            "delete": {
+                "summary": "Delete candidate",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "candidate_id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Candidate deleted"
+                    }
+                }
+            }
+        },
+        "/election/list": {
+            "get": {
+                "summary": "Get all elections",
+                "responses": {
+                    "200": {
+                        "description": "List of elections",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Election"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/election/add": {
+            "post": {
+                "summary": "Add election",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ElectionInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Election created"
+                    }
+                }
+            }
+        },
+        "/election/update/{election_id}": {
+            "put": {
+                "summary": "Update election",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "election_id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ElectionInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Election updated"
+                    }
+                }
+            }
+        },
+        "/election/delete/{election_id}": {
+            "delete": {
+                "summary": "Delete election",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "election_id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Election deleted"
+                    }
+                }
+            }
+        },
+        "/vote/list": {
+            "get": {
+                "summary": "List votes",
+                "responses": {
+                    "200": {
+                        "description": "List of votes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Vote"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/vote/add": {
+            "post": {
+                "summary": "Add vote",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VoteInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Vote recorded"
+                    }
+                }
+            }
+        },
+        "/questions/q1": {
+            "get": {
+                "summary": "Query 1",
+                "responses": {
+                    "200": {
+                        "description": "Result of Query 1"
+                    }
+                }
+            }
+        },
+        "/questions/q2": {
+            "get": {
+                "summary": "Query 2",
+                "responses": {
+                    "200": {
+                        "description": "Result of Query 2"
+                    }
+                }
+            }
+        },
+        "/questions/q3": {
+            "get": {
+                "summary": "Query 3",
+                "responses": {
+                    "200": {
+                        "description": "Result of Query 3"
+                    }
+                }
+            }
+        },
+        "/questions/q4": {
+            "get": {
+                "summary": "Query 4",
+                "responses": {
+                    "200": {
+                        "description": "Result of Query 4"
+                    }
+                }
+            }
+        },
+        "/questions/q5": {
+            "get": {
+                "summary": "Query 5",
+                "responses": {
+                    "200": {
+                        "description": "Result of Query 5"
+                    }
+                }
+            }
+        },
+        "/questions/q6": {
+            "get": {
+                "summary": "Query 6",
+                "responses": {
+                    "200": {
+                        "description": "Result of Query 6"
+                    }
+                }
+            }
+        },
+        "/questions/q7": {
+            "get": {
+                "summary": "Query 7",
+                "responses": {
+                    "200": {
+                        "description": "Result of Query 7"
+                    }
+                }
+            }
+        },
+        "/questions/q8": {
+            "get": {
+                "summary": "Query 8",
+                "responses": {
+                    "200": {
+                        "description": "Result of Query 8"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Voter": {
+                "type": "object",
+                "properties": {
+                    "voter_id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "gender": {
+                        "type": "string"
+                    },
+                    "aadhar_id": {
+                        "type": "string"
+                    },
+                    "dob": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email"
+                    },
+                    "contact_no": {
+                        "type": "string"
+                    }
+                }
+            },
+            "VoterInput": {
+                "type": "object",
+                "required": [
+                    "name",
+                    "gender",
+                    "aadhar_id",
+                    "dob",
+                    "email",
+                    "contact_no"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "gender": {
+                        "type": "string"
+                    },
+                    "aadhar_id": {
+                        "type": "string"
+                    },
+                    "dob": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email"
+                    },
+                    "contact_no": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Candidate": {
+                "type": "object",
+                "properties": {
+                    "candidate_id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "gender": {
+                        "type": "string"
+                    },
+                    "aadhar_id": {
+                        "type": "string"
+                    },
+                    "dob": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email"
+                    },
+                    "contact_no": {
+                        "type": "string"
+                    }
+                }
+            },
+            "CandidateInput": {
+                "type": "object",
+                "required": [
+                    "name",
+                    "gender",
+                    "aadhar_id",
+                    "dob",
+                    "email",
+                    "contact_no"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "gender": {
+                        "type": "string"
+                    },
+                    "aadhar_id": {
+                        "type": "string"
+                    },
+                    "dob": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email"
+                    },
+                    "contact_no": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Election": {
+                "type": "object",
+                "properties": {
+                    "election_id": {
+                        "type": "integer"
+                    },
+                    "election_type": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ElectionInput": {
+                "type": "object",
+                "required": [
+                    "election_type"
+                ],
+                "properties": {
+                    "election_type": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Vote": {
+                "type": "object",
+                "properties": {
+                    "vote_id": {
+                        "type": "integer"
+                    },
+                    "voter_id": {
+                        "type": "integer"
+                    },
+                    "candidate_id": {
+                        "type": "integer"
+                    },
+                    "election_id": {
+                        "type": "integer"
+                    }
+                }
+            },
+            "VoteInput": {
+                "type": "object",
+                "required": [
+                    "voter_id",
+                    "candidate_id",
+                    "election_id"
+                ],
+                "properties": {
+                    "voter_id": {
+                        "type": "integer"
+                    },
+                    "candidate_id": {
+                        "type": "integer"
+                    },
+                    "election_id": {
+                        "type": "integer"
+                    }
+                }
+            }
+        }
+    }
+}

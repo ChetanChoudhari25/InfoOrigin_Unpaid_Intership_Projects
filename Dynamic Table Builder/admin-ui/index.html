@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dynamic Table Builder — Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    .grid { display: grid; gap: 1rem; }
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .scroll { overflow:auto; }
+    table { width: 100%; }
+    td, th { white-space: nowrap; }
+  </style>
+</head>
+<body>
+<main class="container">
+  <h2>Dynamic Table Builder — Admin</h2>
+
+  <article>
+    <h3>Create New Table</h3>
+    <label>API Base URL <input id="baseUrl" value="http://localhost:4000" /></label>
+    <label>API Key (optional) <input id="apiKey" placeholder="x-api-key" /></label>
+
+    <label>Table Name <input id="tableName" placeholder="e.g. products" /></label>
+
+    <div id="cols" class="grid cols-2"></div>
+    <button id="addCol">+ Add Column</button>
+    <button id="createTable">Create Table</button>
+    <small>Types: string, text, integer, decimal, boolean, date, datetime</small>
+  </article>
+
+  <article>
+    <h3>Tables</h3>
+    <button id="refresh">Refresh Registry</button>
+    <div id="registry"></div>
+  </article>
+
+  <article>
+    <h3>Table Data</h3>
+    <label>Table <input id="activeTable" placeholder="e.g. products" /></label>
+    <div class="grid cols-2">
+      <label>Search <input id="search" placeholder="(string/text columns)" /></label>
+      <label>Sort <input id="sort" placeholder="column name" /></label>
+    </div>
+    <div>
+      <button id="loadRows">Load</button>
+      <button id="newRow">New Row</button>
+    </div>
+    <div id="rows" class="scroll"></div>
+    <dialog id="rowDialog">
+      <article>
+        <h4 id="dialogTitle">New Row</h4>
+        <form id="rowForm"></form>
+        <footer>
+          <button id="saveRow">Save</button>
+          <button id="closeDialog" class="secondary">Cancel</button>
+        </footer>
+      </article>
+    </dialog>
+  </article>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>
